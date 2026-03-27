@@ -1,0 +1,23 @@
+[package]
+name = "marketplace"
+version = "0.1.0"
+description = "Marketplace program - NFT trading for MagicToken with burn mechanics"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "marketplace"
+
+[features]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+cpi = ["no-entrypoint"]
+default = []
+
+[dependencies]
+anchor-lang = { version = "0.30.1", features = ["init-if-needed"] }
+anchor-spl = { version = "0.30.1", features = ["token_2022"] }
+resource_manager = { path = "../resource_manager", features = ["cpi"] }
+item_nft = { path = "../item_nft", features = ["cpi"] }
+magic_token = { path = "../magic_token", features = ["cpi"] }

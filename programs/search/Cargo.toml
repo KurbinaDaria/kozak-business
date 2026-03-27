@@ -1,0 +1,21 @@
+[package]
+name = "search"
+version = "0.1.0"
+description = "Search program - 60-second timer resource discovery yielding 3 random resources"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "search"
+
+[features]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+cpi = ["no-entrypoint"]
+default = []
+
+[dependencies]
+anchor-lang = { version = "0.30.1", features = ["init-if-needed"] }
+anchor-spl = { version = "0.30.1", features = ["token_2022"] }
+resource_manager = { path = "../resource_manager", features = ["cpi"] }
